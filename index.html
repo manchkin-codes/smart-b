@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart B's Barbershop & Hair Clinic</title>
+
+    <!-- Favicon - Barbershop Scissors from provided URL -->
+    <link rel="icon" href="https://th.bing.com/th?q=Barber+Open+Scissors+Symbol&w=120&h=120&c=1&rs=1&qlt=90&cb=1&dpr=1.1&pid=InlineBlock&mkt=en-WW&cc=KE&setlang=en&adlt=strict&t=1&mw=247" type="image/jpeg">
+    
+    <!-- Google Fonts - Poppins (for body text) and Bebas Neue (for header logo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Custom Colors and Gradients -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Defined a new color for a clean off-white background
+                        'light-gray-bg': '#f9fafb',
+                        // A single, rich gold color for a more consistent theme
+                        'gold': '#D4A800',
+                        'dark-gold': '#B8860B',
+                        'dark-gray-text': '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons CDN for social media and other icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Custom CSS for a dark overlay on the hero section */
+        .hero-bg {
+            background-image: url('https://wallpaperaccess.com/full/1371357.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scroll animations */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .fade-in-on-scroll.visible {
+            opacity: 1;
+        }
+
+        /* Custom font for the header logo */
+        .header-logo-font {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+        
+        /* Lightbox specific styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease-in-out;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover {
+            color: #d1d5db;
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #D4A800;
+            border-radius: 5px;
+        }
+
+        /* Masonry Gallery Styles */
+        .masonry-gallery {
+            display: grid;
+            grid-gap: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 1px;
+        }
+
+        .gallery-item {
+            position: relative; /* Needed for the caption overlay */
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            border-radius: 0.75rem;
+            overflow: hidden; /* Ensures the caption stays within the border-radius */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 font-['Poppins']">
+
+    <!-- Sticky Navigation Header -->
+    <header id="navigation" class="fixed top-0 left-0 right-0 z-50 bg-black shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-gold tracking-wider header-logo-font">Smart B's</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <!-- Links are white, with a gold hover effect -->
+                <a href="#" class="text-white hover:text-gold transition-colors duration-300">Home</a>
+                <a href="#about" class="text-white hover:text-gold transition-colors duration-300">About</a>
+                <a href="#services" class="text-white hover:text-gold transition-colors duration-300">Services</a>
+                <a href="#gallery" class="text-white hover:text-gold transition-colors duration-300">Gallery</a>
+                <a href="#booking" class="text-white hover:text-gold transition-colors duration-300">Booking</a>
+                <a href="#contact" class="text-white hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gold focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black py-4 text-center">
+            <a href="#" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">Home</a>
+            <a href="#about" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">About</a>
+            <a href="#services" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">Services</a>
+            <a href="#gallery" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">Gallery</a>
+            <a href="#booking" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">Booking</a>
+            <a href="#contact" class="block py-2 text-gold hover:text-dark-gold transition-colors duration-300" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg h-screen relative flex items-center justify-center text-center">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-white p-6 rounded-lg fade-in-on-scroll">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">Smart B and Hair Clinic</h1>
+            <p class="text-lg md:text-xl font-light max-w-2xl mx-auto mb-8 text-gold">Eldoret's premier barbershop and hair clinic, where style meets precision.</p>
+            <div class="space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#booking" class="inline-block px-8 py-3 bg-gold text-black font-semibold rounded-full shadow-lg hover:bg-dark-gold transition-colors duration-300">Book Now</a>
+                <a href="#services" class="inline-block px-8 py-3 font-semibold rounded-full border-2 border-gold text-gold hover:bg-gold hover:text-black transition-colors duration-300">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-gray-50 fade-in-on-scroll">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-900">About Our Shop</h2>
+                <p class="text-lg text-gray-800 leading-relaxed mb-4">
+                    At Smart B’s Barbershop & Hair Clinic, we're dedicated to a craft that blends tradition with modern artistry. Founded on the principle that a great haircut is more than just a service—it's a form of self-expression—our mission is to provide an unparalleled grooming experience in Eldoret. We've built our reputation on precision, passion, and a commitment to our clients' unique style.
+                </p>
+                <p class="text-lg text-gray-800 leading-relaxed mb-4">
+                    Our team of skilled barbers and hair care specialists are more than just stylists; they are artists who are passionate about their work. They stay ahead of the latest trends and techniques, ensuring that whether you're looking for a classic fade, a sharp beard trim, or a complete hair color transformation, you'll leave feeling confident and refreshed. We use only the highest quality products and maintain a clean, welcoming environment where you can relax and enjoy the process.
+                </p>
+                <p class="text-lg text-gray-800 leading-relaxed">
+                    Beyond the chair, Smart B’s is a place for community. It's where conversations flow as freely as the clippers, and where every client is treated like family. We invite you to experience the difference for yourself and discover why we are Eldoret’s premier destination for grooming excellence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white fade-in-on-scroll">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">Our Services</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 border-2 border-transparent hover:border-gold">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">Haircut</h3>
+                    <p class="text-lg text-gray-800 mb-4">A precise and stylish haircut tailored to your preference.</p>
+                    <span class="text-xl font-bold text-gold">KES 500</span>
+                </div>
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 border-2 border-transparent hover:border-gold">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">Hair Dye</h3>
+                    <p class="text-lg text-gray-800 mb-4">Professional hair coloring to enhance your look.</p>
+                    <span class="text-xl font-bold text-gold">From KES 1,000</span>
+                </div>
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 border-2 border-transparent hover:border-gold">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">Hair Colour</h3>
+                    <p class="text-lg text-gray-800 mb-4">Change your entire look with a new hair color.</p>
+                    <span class="text-xl font-bold text-gold">From KES 2,000</span>
+                </div>
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 border-2 border-transparent hover:border-gold">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">Beards</h3>
+                    <p class="text-lg text-gray-800 mb-4">Expert beard trimming, shaping, and care.</p>
+                    <span class="text-xl font-bold text-gold">KES 300</span>
+                </div>
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-xl shadow-lg p-8 transform transition-transform duration-300 hover:scale-105 border-2 border-transparent hover:border-gold">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">Children</h3>
+                    <p class="text-lg text-gray-800 mb-4">Kid-friendly haircuts in a comfortable setting.</p>
+                    <span class="text-xl font-bold text-gold">KES 300</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 md:py-24 bg-gray-50 fade-in-on-scroll">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">Our Gallery</h2>
+            <div id="masonry-gallery" class="masonry-gallery">
+                <!-- Gallery Images from uploaded files -->
+                <div class="gallery-item" data-caption="Adidas Logo Design">
+                    <img src="images/IMG-20250724-WA0008.jpg" alt="Unique haircut with an Adidas logo design">
+                    <div class="gallery-caption">Adidas Logo Design</div>
+                </div>
+                <div class="gallery-item" data-caption="Creative Red Top">
+                    <img src="images/IMG-20250724-WA0009.jpg" alt="Creative haircut with a red top and shaved lines">
+                    <div class="gallery-caption">Creative Red Top</div>
+                </div>
+                <div class="gallery-item" data-caption="Blonde Color Section">
+                    <img src="images/IMG-20250724-WA0010.jpg" alt="Haircut with a distinct blonde color section">
+                    <div class="gallery-caption">Blonde Color Section</div>
+                </div>
+                <div class="gallery-item" data-caption="Clean Fade Haircut">
+                    <img src="images/IMG-20250724-WA0011.jpg" alt="Clean fade haircut with shaved lines on the side">
+                    <div class="gallery-caption">Clean Fade Haircut</div>
+                </div>
+                <div class="gallery-item" data-caption="Kids Fade Haircut">
+                    <img src="images/IMG-20250724-WA0014.jpg" alt="Kids haircut with a clean fade and sharp lines">
+                    <div class="gallery-caption">Kids Fade Haircut</div>
+                </div>
+                <div class="gallery-item" data-caption="Braids on Top">
+                    <img src="images/IMG-20250724-WA0016.jpg" alt="Unique haircut with styled braids on top">
+                    <div class="gallery-caption">Braids on Top</div>
+                </div>
+                <div class="gallery-item" data-caption="Natural Textured Top">
+                    <img src="images/IMG-20250724-WA0018.jpg" alt="Fade haircut with a natural textured top">
+                    <div class="gallery-caption">Natural Textured Top</div>
+                </div>
+                <div class="gallery-item" data-caption="Child's Red Top Fade">
+                    <img src="images/IMG-20250724-WA0019.jpg" alt="Creative haircut for a child with a vibrant red top">
+                    <div class="gallery-caption">Child's Red Top Fade</div>
+                </div>
+                <div class="gallery-item" data-caption="Star Design Shave">
+                    <img src="images/IMG-20250724-WA0020.jpg" alt="Haircut with a creative star design shaved into the side">
+                    <div class="gallery-caption">Star Design Shave</div>
+                </div>
+                <div class="gallery-item" data-caption="Shaved Line Pattern">
+                    <img src="images/IMG-20250724-WA0021.jpg" alt="Clean haircut with a simple but stylish shaved line pattern">
+                    <div class="gallery-caption">Shaved Line Pattern</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 md:py-24 bg-white fade-in-on-scroll">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">Book Your Appointment</h2>
+            <form id="booking-form" class="bg-gray-50 p-8 rounded-xl shadow-lg">
+                <div class="mb-4">
+                    <label for="full-name" class="block text-gray-800 font-semibold mb-2">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" placeholder="Smart B" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold" required>
+                </div>
+                <div class="mb-4">
+                    <label for="phone-number" class="block text-gray-800 font-semibold mb-2">Phone Number</label>
+                    <input type="tel" id="phone-number" name="phone-number" placeholder="0712 345 678" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold" required>
+                </div>
+                <div class="mb-4">
+                    <label for="service" class="block text-gray-800 font-semibold mb-2">Service</label>
+                    <select id="service" name="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold" required>
+                        <option value="">Select a Service</option>
+                        <option value="Haircut">Haircut</option>
+                        <option value="Hair Dye">Hair Dye</option>
+                        <option value="Hair Colour">Hair Colour</option>
+                        <option value="Beards">Beards</option>
+                        <option value="Children">Children</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="date" class="block text-gray-800 font-semibold mb-2">Preferred Date</label>
+                    <input type="date" id="date" name="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold" required>
+                </div>
+                <div class="mb-6">
+                    <label for="time" class="block text-gray-800 font-semibold mb-2">Preferred Time</label>
+                    <input type="time" id="time" name="time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold" required>
+                </div>
+                <button type="submit" class="w-full bg-gold text-black font-semibold py-3 rounded-lg hover:bg-dark-gold hover:text-white transition-colors duration-300">Book Appointment</button>
+                <div id="success-message" class="mt-4 text-center hidden">
+                    <p class="text-green-600 font-semibold">Thank you! Your appointment request has been submitted.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-gray-50 fade-in-on-scroll">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">Get In Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Details -->
+                <div class="flex flex-col items-start space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-map-marker-alt text-2xl text-gold"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Location</h3>
+                            <p class="text-gray-800">Eldoret City, E.T Centre, Ronald Ngala Street</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-phone-alt text-2xl text-gold"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Phone</h3>
+                            <a href="tel:0712345678" class="text-gray-800 hover:text-gold hover:underline transition-colors duration-300">0712 345 678</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fab fa-whatsapp text-2xl text-gold"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">WhatsApp</h3>
+                            <a href="https://wa.me/254712345678" class="text-gray-800 hover:text-gold hover:underline transition-colors duration-300">Chat with us</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-envelope text-2xl text-gold"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Email</h3>
+                            <a href="mailto:smartbbarbershop@gmail.com" class="text-gray-800 hover:text-gold hover:underline transition-colors duration-300">smartbbarbershop@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-clock text-2xl text-gold"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Operating Hours</h3>
+                            <p class="text-gray-800">Mon–Sat: 8am – 7pm</p>
+                            <p class="text-gray-800">Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map Iframe -->
+                <div class="w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.518608415754!2d35.25301886884042!3d0.5186084157540422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1781289196b010c7%3A0xf6d773a4b953d6e5!2sEldoret%2C%20Kenya!5e0!3m2!1sen!2sus!4v1625442568778!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-6 mb-6">
+                <!-- Social media icons with gold color -->
+                <a href="#" class="text-gold hover:text-dark-gold transition-colors duration-300"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="#" class="text-gold hover:text-dark-gold transition-colors duration-300"><i class="fab fa-facebook-f text-2xl"></i></a>
+                <a href="https://wa.me/254712345678" class="text-gold hover:text-dark-gold transition-colors duration-300"><i class="fab fa-whatsapp text-2xl"></i></a>
+            </div>
+            <p class="text-gray-400">&copy; 2025 Smart B's Barbershop & Hair Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <button id="lightbox-close" class="lightbox-close"><i class="fas fa-times"></i></button>
+        <img id="lightbox-image" class="lightbox-image" src="" alt="Enlarged gallery image">
+    </div>
+
+    <!-- JavaScript for Mobile Menu and Scroll Animations -->
+    <script>
+        // Hamburger menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Function to close mobile menu
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Form submission handler
+        const bookingForm = document.getElementById('booking-form');
+        const successMessage = document.getElementById('success-message');
+
+        bookingForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            const formData = {
+                fullName: document.getElementById('full-name').value,
+                phoneNumber: document.getElementById('phone-number').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value
+            };
+
+            // Log form data to the console
+            console.log('Booking Form Data:', formData);
+
+            // Show a success message
+            successMessage.classList.remove('hidden');
+
+            // You can also add a timer to hide the message
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+                bookingForm.reset();
+            }, 5000);
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Lightbox functionality for the gallery
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxClose = document.getElementById('lightbox-close');
+        
+        // Update lightbox open function to get caption from a data attribute
+        function openLightbox(imageSrc, imageAlt) {
+            lightboxImage.src = imageSrc;
+            lightboxImage.alt = imageAlt;
+            lightbox.classList.add('active');
+            // Disable scrolling on the body
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close the lightbox
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            // Enable scrolling on the body
+            document.body.style.overflow = '';
+        }
+
+        // Add click event listeners to each gallery image
+        galleryImages.forEach(image => {
+            image.addEventListener('click', () => {
+                const imageSrc = image.src;
+                const imageAlt = image.alt;
+                openLightbox(imageSrc, imageAlt);
+            });
+        });
+
+        // Add event listener to the close button
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        // Add event listener to the lightbox overlay to close it
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Masonry gallery layout function
+        const masonryGallery = document.getElementById('masonry-gallery');
+        const galleryItems = document.querySelectorAll('.masonry-gallery .gallery-item');
+
+        function resizeMasonryItem(item) {
+            const grid = masonryGallery;
+            const rowGap = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-row-gap'));
+            const rowHeight = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-auto-rows'));
+            const rowSpan = Math.ceil((item.querySelector('img').offsetHeight + rowGap) / (rowHeight + rowGap));
+            item.style.gridRowEnd = 'span ' + rowSpan;
+        }
+
+        function resizeAllMasonryItems() {
+            galleryItems.forEach(item => {
+                // We need to wait for the image to load inside the gallery item before we can get its height
+                const image = item.querySelector('img');
+                if (image.complete) {
+                    resizeMasonryItem(item);
+                } else {
+                    image.onload = () => {
+                        resizeMasonryItem(item);
+                    };
+                }
+            });
+        }
+        
+        // Wait for all images to load before arranging the grid on page load
+        window.addEventListener('load', () => {
+            const images = document.querySelectorAll('.masonry-gallery img');
+            let imagesLoaded = 0;
+            const totalImages = images.length;
+
+            images.forEach(img => {
+                img.onload = () => {
+                    imagesLoaded++;
+                    if (imagesLoaded === totalImages) {
+                        resizeAllMasonryItems();
+                    }
+                };
+                // Fallback for cached images
+                if (img.complete) {
+                    imagesLoaded++;
+                    if (imagesLoaded === totalImages) {
+                        resizeAllMasonryItems();
+                    }
+                }
+            });
+        });
+        
+        // Recalculate on window resize
+        window.addEventListener('resize', resizeAllMasonryItems);
+
+    </script>
+</body>
+</html>
